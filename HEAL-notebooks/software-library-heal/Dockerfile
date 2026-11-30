@@ -1,4 +1,5 @@
 FROM quay.io/cdis/jupyterlab-generic:feat_add-nbstata-wrapper
+# Test the nbstata-wrapper branch
 
 USER $NB_USER
 
