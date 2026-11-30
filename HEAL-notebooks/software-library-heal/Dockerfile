@@ -1,4 +1,4 @@
-FROM quay.io/cdis/jupyterlab-generic:3.6.0
+FROM quay.io/cdis/jupyterlab-generic:feat_add-nbstata-wrapper
 
 USER $NB_USER
 
