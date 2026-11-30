@@ -77,6 +77,9 @@ RUN python3.14 -m pip install --user nbstata jupyterlab_stata_highlight3 && \
     python3.14 -m nbstata.install --user && \
     rm -rf ${HOME}/.config/nbstata && \
     rmdir --ignore-fail-on-non-empty ${HOME}/.config
+# Overwrite the default kernel.json with custom json that calls 'nbstata_wrapper.py'
+COPY --chown=${NB_UID}:${NB_GID} kernel.json /home/jovyan/.local/share/jupyter/kernels/nbstata/kernel.json
+COPY --chown=${NB_UID}:${NB_GID} nbstata_wrapper.py /home/jovyan/.local/share/jupyter/kernels/nbstata/nbstata_wrapper.py
 
 EXPOSE 8888
 
@@ -99,5 +102,9 @@ ENV SHELL=/bin/bash
 ENV PATH="${HOME}/.local/bin:${PATH}"
 # Add the user path to PYTHONPATH for user installed modules
 ENV PYTHONPATH="${HOME}/.local/lib/python3.14/site-packages"
+
+# Now that we have jupyter we can check the installed kernels
+RUN jupyter kernelspec list && \
+    cat /home/jovyan/.local/share/jupyter/kernels/nbstata/kernel.json
 
 CMD ["/jupyterlab-start.sh"]

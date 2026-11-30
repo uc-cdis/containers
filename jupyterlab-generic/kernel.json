@@ -1,0 +1,5 @@
+{
+  "argv": ["/usr/bin/python3.14", "/home/jovyan/.local/share/jupyter/kernels/nbstata/nbstata_wrapper.py", "-f", "{connection_file}"],
+  "display_name": "Stata (nbstata)",
+  "language": "stata"
+}
