@@ -1,6 +1,6 @@
 FROM quay.io/cdis/jupyterlab-generic:3.6.0
 
-# System packages needed for HEAL demo NB pull but not in jupyterlab-generic
+# System packages needed for HEAL notebooks pull but not in jupyterlab-generic
 USER root
 RUN dnf install -y wget && \
     dnf clean all
