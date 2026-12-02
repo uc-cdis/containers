@@ -9,7 +9,7 @@ LINK_TARGET = "./pd/stata.lic"  # relative to HOME, same as jupyterlab-generic
 LIC_PATHS = [
     PD_LIC
 ]
-MESSAGE = "License required; upload stata.lic file to /pd and restart kernel"
+MESSAGE = "License required; upload your stata.lic file to /pd and restart kernel"
 
 # TODO remove this block if the generic container is changed to always create
 # the symbolic link, even if ~/pd/stata.lic is missing.
