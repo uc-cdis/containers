@@ -1,5 +1,4 @@
-FROM quay.io/cdis/jupyterlab-generic:feat_add-nbstata-wrapper
-# Test the nbstata-wrapper branch
+FROM quay.io/cdis/jupyterlab-generic:3.6.1
 
 # System packages needed for HEAL notebooks pull but not in jupyterlab-generic
 USER root
