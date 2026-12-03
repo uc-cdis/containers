@@ -1,6 +1,11 @@
 FROM quay.io/cdis/jupyterlab-generic:feat_add-nbstata-wrapper
 # Test the nbstata-wrapper branch
 
+# System packages needed for HEAL notebooks pull but not in jupyterlab-generic
+USER root
+RUN dnf install -y wget && \
+    dnf clean all
+
 USER $NB_USER
 
 # Welcome notebook for this container
